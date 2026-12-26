@@ -1,0 +1,79 @@
+projectsTitle: "My projects",
+        projectsDescription: "A collection of applications, tools and other digital creations will live here.",
+        projectOneTitle: "First project",
+        projectOneDescription: "The application description will appear here after publication.",
+        projectTwoTitle: "Second project",
+        projectTwoDescription: "A new digital solution is in development.",
+        projectThreeTitle: "New ideas",
+        projectThreeDescription: "Experiments and upcoming DevSpace projects.",
+        projectSoon: "Coming soon",
+        projectInProgress: "Planned",
+        updatesKicker: "What's new",
+        updatesTitle: "News and updates",
+        updateOne: "Development of the DevSpace platform has started.",
+        updateTwo: "New projects and updates will appear here.",
+        aboutKicker: "About",
+        aboutTitle: "Welcome to DevSpace",
+        aboutDescription: "DevSpace is an independent platform for publishing applications, showcasing ideas and developing digital projects. A place where creations have room to grow.",
+        aboutHighlight: "A space for digital creativity",
+        contactKicker: "Get in touch",
+        contactTitle: "Follow the development of DevSpace",
+        contactDescription: "The source code and ongoing development of the platform are available on GitHub.",
+        footerRights: "All rights reserved.",
+        footerHome: "Home",
+        footerProjects: "Projects"
+      }
+    };
+
+    let currentLanguage = "ru";
+
+    const languageButton = document.getElementById("languageButton");
+    const navLinks = document.getElementById("navLinks");
+    const menuButton = document.getElementById("menuButton");
+
+    function setLanguage(language) {
+      currentLanguage = language;
+      document.documentElement.lang = language;
+
+      document.querySelectorAll("[data-i18n]").forEach(element => {
+        const key = element.dataset.i18n;
+        if (translations[language][key]) {
+          element.textContent = translations[language][key];
+        }
+      });
+
+      languageButton.textContent = language === "ru" ? "EN" : "RU";
+      languageButton.setAttribute(
+        "aria-label",
+        language === "ru" ? "Switch to English" : "Переключить на русский"
+      );
+
+      document.title = language === "ru"
+        ? "DevSpace — пространство цифровых проектов"
+        : "DevSpace — Digital Project Hub";
+    }
+
+    languageButton.addEventListener("click", () => {
+      setLanguage(currentLanguage === "ru" ? "en" : "ru");
+    });
+
+    menuButton.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+      menuButton.textContent = isOpen ? "✕" : "☰";
+    });
+
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.textContent = "☰";
+      });
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    setLanguage("ru");
+  </script>
+</body>
+</html>
